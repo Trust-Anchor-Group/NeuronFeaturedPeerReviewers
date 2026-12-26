@@ -48,24 +48,24 @@ Pending applications
 {{
 foreach Reviewer in select * from FeaturedPeerReviewer where ApprovedForPublication=false do
 (
-	]]<tr id='((Reviewer.LegalId))_1'>
-<td rowspan="2"><img src='/FeaturedPeerReviewers/Images/((Reviewer.LegalId)).webp' alt='Photo' width='((Reviewer.PhotoWidth))' height='((Reviewer.PhotoHeight))' /></td>
-<td colspan="5"><a href="/ValidateLegalId.md?ID=((Reviewer.LegalId))&Purpose=Reviewing%20application" target="_blank">`((Reviewer.LegalId))`</a></td>
-<td colspan="2">((Reviewer.FullName))</td>
-<td colspan="2">((Reviewer.Description))</td>
-<td><button type="button" class="posButton" onclick="Accept('((Reviewer.LegalId))')">Accept</button></td>
+	]]<tr id="((HtmlAttributeEncode(Reviewer.LegalId) ))_1">
+<td rowspan="2"><img src="/FeaturedPeerReviewers/Images/((UrlEncode(Reviewer.LegalId ?? "").Replace("%40","@") )).webp" alt='Photo' width='((Reviewer.PhotoWidth))' height='((Reviewer.PhotoHeight))' /></td>
+<td colspan="5"><a href="/ValidateLegalId.md?ID=((UrlEncode(Reviewer.LegalId) ))&Purpose=Reviewing%20application" target="_blank"><code>((MarkdownEncode(Reviewer.LegalId) ))</code></a></td>
+<td colspan="2">((MarkdownEncode(Reviewer.FullName) ))</td>
+<td colspan="2">((MarkdownEncode(Reviewer.Description) ))</td>
+<td><button type="button" class="posButton" onclick="Accept('((HtmlAttributeEncode(Str(Reviewer.LegalId ?? "").Replace("\\","\\\\").Replace("'","\\'") ) ))')">Accept</button></td>
 </tr>
-<tr id='((Reviewer.LegalId))_2'>
+<tr id="((HtmlAttributeEncode(Reviewer.LegalId) ))_2">
 <td>`((Reviewer.State))`</td>
 <td>((Reviewer.From.ToShortDateString();))</td>
 <td>((Reviewer.To.ToShortDateString();))</td>
-<td>((Reviewer.UseCountry?Reviewer.Country:"\\*"))</td>
-<td>((Reviewer.UseRegion?Reviewer.Region:"\\*"))</td>
-<td>((Reviewer.UseCity?Reviewer.City:"\\*"))</td>
-<td>((Reviewer.UseArea?Reviewer.Area:"\\*"))</td>
-<td>((Reviewer.UseZip?Reviewer.Zip:"\\*"))</td>
-<td>((Reviewer.UseAddress?Reviewer.Address:"\\*"))</td>
-<td><button type="button" class="negButton" onclick="Reject('((Reviewer.LegalId))')">Reject</button></td>
+<td>((Reviewer.UseCountry?MarkdownEncode(Reviewer.Country):"\\*"))</td>
+<td>((Reviewer.UseRegion?MarkdownEncode(Reviewer.Region):"\\*"))</td>
+<td>((Reviewer.UseCity?MarkdownEncode(Reviewer.City):"\\*"))</td>
+<td>((Reviewer.UseArea?MarkdownEncode(Reviewer.Area):"\\*"))</td>
+<td>((Reviewer.UseZip?MarkdownEncode(Reviewer.Zip):"\\*"))</td>
+<td>((Reviewer.UseAddress?MarkdownEncode(Reviewer.Address):"\\*"))</td>
+<td><button type="button" class="negButton" onclick="Reject('((HtmlAttributeEncode(Str(Reviewer.LegalId ?? "").Replace("\\","\\\\").Replace("'","\\'") ) ))')">Reject</button></td>
 </tr>
 [[
 )
@@ -104,24 +104,24 @@ Featured Peer Reviewers
 {{
 foreach Reviewer in select * from FeaturedPeerReviewer where ApprovedForPublication=true do
 (
-	]]<tr id='((Reviewer.LegalId))_1'>
-<td rowspan="2"><img src='/FeaturedPeerReviewers/Images/((Reviewer.LegalId)).webp' alt='Photo' width='((Reviewer.PhotoWidth))' height='((Reviewer.PhotoHeight))' /></td>
-<td colspan="5"><a href="/ValidateLegalId.md?ID=((Reviewer.LegalId))&Purpose=Reviewing%20application" target="_blank">`((Reviewer.LegalId))`</a></td>
-<td colspan="2">((Reviewer.FullName))</td>
-<td colspan="2">((Reviewer.Description))</td>
+	]]<tr id="((HtmlAttributeEncode(Reviewer.LegalId) ))_1">
+<td rowspan="2"><img src="/FeaturedPeerReviewers/Images/((UrlEncode(Reviewer.LegalId ?? "").Replace("%40","@") )).webp" alt='Photo' width='((Reviewer.PhotoWidth))' height='((Reviewer.PhotoHeight))' /></td>
+<td colspan="5"><a href="/ValidateLegalId.md?ID=((UrlEncode(Reviewer.LegalId) ))&Purpose=Reviewing%20application" target="_blank"><code>((MarkdownEncode(Reviewer.LegalId) ))</code></a></td>
+<td colspan="2">((MarkdownEncode(Reviewer.FullName) ))</td>
+<td colspan="2">((MarkdownEncode(Reviewer.Description) ))</td>
 <td></td>
 </tr>
-<tr id='((Reviewer.LegalId))_2'>
+<tr id="((HtmlAttributeEncode(Reviewer.LegalId) ))_2">
 <td>`((Reviewer.State))`</td>
 <td>((Reviewer.From.ToShortDateString();))</td>
 <td>((Reviewer.To.ToShortDateString();))</td>
-<td>((Reviewer.UseCountry?Reviewer.Country:"\\*"))</td>
-<td>((Reviewer.UseRegion?Reviewer.Region:"\\*"))</td>
-<td>((Reviewer.UseCity?Reviewer.City:"\\*"))</td>
-<td>((Reviewer.UseArea?Reviewer.Area:"\\*"))</td>
-<td>((Reviewer.UseZip?Reviewer.Zip:"\\*"))</td>
-<td>((Reviewer.UseAddress?Reviewer.Address:"\\*"))</td>
-<td><button type="button" class="negButton" onclick="Delete('((Reviewer.LegalId))')">Delete</button></td>
+<td>((Reviewer.UseCountry?MarkdownEncode(Reviewer.Country):"\\*"))</td>
+<td>((Reviewer.UseRegion?MarkdownEncode(Reviewer.Region):"\\*"))</td>
+<td>((Reviewer.UseCity?MarkdownEncode(Reviewer.City):"\\*"))</td>
+<td>((Reviewer.UseArea?MarkdownEncode(Reviewer.Area):"\\*"))</td>
+<td>((Reviewer.UseZip?MarkdownEncode(Reviewer.Zip):"\\*"))</td>
+<td>((Reviewer.UseAddress?MarkdownEncode(Reviewer.Address):"\\*"))</td>
+<td><button type="button" class="negButton" onclick="Delete('((HtmlAttributeEncode(Str(Reviewer.LegalId ?? "").Replace("\\","\\\\").Replace("'","\\'") ) ))')">Delete</button></td>
 </tr>
 [[
 )

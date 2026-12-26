@@ -65,7 +65,7 @@ TAG.Identity.FeaturedPeerReviewers.FeaturedPeerReviewersProvider.ApplicationUpda
 
 Waher.IoTGateway.Gateway.SendNotification("New [application for featured peer reviewer]("+
 	 Waher.IoTGateway.Gateway.GetUrl("/FeaturedPeerReviewers/Settings.md")+") received from **"+
-	 Application.FullName+"**, **"+Application.Description+"**.");
+	 MarkdownEncode(Application.FullName)+"**.");
 
 LogInformation("Application for featured peer reviewer received.",
 {

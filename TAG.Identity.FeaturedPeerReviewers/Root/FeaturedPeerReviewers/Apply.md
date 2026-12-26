@@ -107,30 +107,30 @@ if exists(QuickLoginUser.Id) then
     );
 
     ]]
-<div id="CurrentApplication" data-legalId="((Application.LegalId))">
+<div id="CurrentApplication" data-legalId="((HtmlAttributeEncode(Application.LegalId) ))">
 
 | Featured Peer Review application                                                   ||
 |:-------------|:---------------------------------------------------------------------|
-| ID           | `((Application.LegalId))`                                            |
+| ID           | <code>((MarkdownEncode(Application.LegalId) ))</code>                |
 | ID State     | `((Application.State))`                                              |
-| Provider     | `((Application.Provider))`                                           |
+| Provider     | <code>((MarkdownEncode(Application.Provider) ))</code>               |
 | Application  | ((Application.ApprovedForPublication ? "Featured" : "Not Featured")) |
 | Created      | ((Application.Created))                                              |
 | Updated      | ((Application.Updated))                                              |
 | From         | ((Application.From))                                                 |
 | To           | ((Application.To))                                                   |
-| Full Name    | ((Application.FullName))                                             |
-| Country      | <input type='checkbox' id='UseCountry' name='UseCountry'((Application.UseCountry?" checked":""))((Disabled:=Application.ApprovedForPublication ? " disabled='disabled' readonly='readonly'" : ""))><label for='UseCountry'>Only review applications for ((Application.Country))</label> |
-| Region       | <input type='checkbox' id='UseRegion' name='UseRegion'((Application.UseRegion?" checked":""))((Disabled))><label for='UseRegion'>Only review applications for ((Application.Region))</label> |
-| City         | <input type='checkbox' id='UseCity' name='UseCity'((Application.UseCity?" checked":""))((Disabled))><label for='UseCity'>Only review applications for ((Application.City))</label> |
-| Area         | <input type='checkbox' id='UseArea' name='UseArea'((Application.UseArea?" checked":""))((Disabled))><label for='UseArea'>Only review applications for ((Application.Area))</label> |
-| Postal Code  | <input type='checkbox' id='UseZip' name='UseZip'((Application.UseZip?" checked":""))((Disabled))><label for='UseZip'>Only review applications for ((Application.Zip))</label> |
-| Address      | <input type='checkbox' id='UseAddress' name='UseAddress'((Application.UseAddress?" checked":""))((Disabled))><label for='UseAddress'>Only review applications for ((Application.Address))</label> |
-| e-Mail       | ((Application.EMail))                                                |
-| Phone Number | ((Application.PhoneNumber))                                          |
-| JID          | ((Application.Jid))                                                  |
-| Description  | <input type='text' id='Description' name='Description' value='((HtmlValueEncode(Application.Description) ))'((Disabled))/> |
-| <div style='text-align:center'><img src='/FeaturedPeerReviewers/Images/((Application.LegalId)).webp' alt='Photo' width='((Application.PhotoWidth))' height='((Application.PhotoHeight))' /></div> ||
+| Full Name    | ((MarkdownEncode(Application.FullName) ))                            |
+| Country      | <input type='checkbox' id='UseCountry' name='UseCountry'((Application.UseCountry?" checked":""))((Disabled:=Application.ApprovedForPublication ? " disabled='disabled' readonly='readonly'" : ""))><label for='UseCountry'>Only review applications for ((MarkdownEncode(Application.Country) ))</label> |
+| Region       | <input type='checkbox' id='UseRegion' name='UseRegion'((Application.UseRegion?" checked":""))((Disabled))><label for='UseRegion'>Only review applications for ((MarkdownEncode(Application.Region) ))</label> |
+| City         | <input type='checkbox' id='UseCity' name='UseCity'((Application.UseCity?" checked":""))((Disabled))><label for='UseCity'>Only review applications for ((MarkdownEncode(Application.City) ))</label> |
+| Area         | <input type='checkbox' id='UseArea' name='UseArea'((Application.UseArea?" checked":""))((Disabled))><label for='UseArea'>Only review applications for ((MarkdownEncode(Application.Area) ))</label> |
+| Postal Code  | <input type='checkbox' id='UseZip' name='UseZip'((Application.UseZip?" checked":""))((Disabled))><label for='UseZip'>Only review applications for ((MarkdownEncode(Application.Zip) ))</label> |
+| Address      | <input type='checkbox' id='UseAddress' name='UseAddress'((Application.UseAddress?" checked":""))((Disabled))><label for='UseAddress'>Only review applications for ((MarkdownEncode(Application.Address) ))</label> |
+| e-Mail       | ((MarkdownEncode(Application.EMail) ))                               |
+| Phone Number | ((MarkdownEncode(Application.PhoneNumber) ))                         |
+| JID          | ((MarkdownEncode(Application.Jid) ))                                 |
+| Description  | <input type='text' id='Description' name='Description' value="((HtmlAttributeEncode(Application.Description) ))"((Disabled))/> |
+| <div style='text-align:center'><img src="/FeaturedPeerReviewers/Images/((UrlEncode(Application.LegalId ?? "").Replace("%40","@") )).webp" alt='Photo' width='((Application.PhotoWidth))' height='((Application.PhotoHeight))' /></div> ||
 | <div style='text-align:center'><button type='submit' class='posButton'((Disabled))>Update</button> <button type='button' class='negButton' onclick='DeleteApplication()'>Delete</button></div> ||
 
 </div>
