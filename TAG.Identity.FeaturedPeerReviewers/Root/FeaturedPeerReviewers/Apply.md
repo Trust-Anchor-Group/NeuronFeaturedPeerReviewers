@@ -7,7 +7,7 @@ Cache-Control: max-age=0, no-cache, no-store
 Javascript: /Events.js
 Javascript: QuickLogin.js
 CSS: /QuickLogin.css
-Neuron: {{Domain:=Waher.IoTGateway.Gateway.Domain}}
+Neuron: {{GW:=Waher.IoTGateway.Gateway;Domain:=GW.Domain;GW.HasDomain and GW.IsDomain(Request.Header.Host?.Value,true) ? Domain : ""}}
 
 ========================================================================
 

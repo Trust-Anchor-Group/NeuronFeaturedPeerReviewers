@@ -68,7 +68,11 @@
 						if (Data.base64)
 							Img.setAttribute("src", "data:" + Data.contentType + ";base64," + Data.base64);
 						else if (Data.src)
-							Img.setAttribute("src", Data.src);
+						{
+							// The server doesn't always know what name and port the browser uses to reach it.
+							var Src = new URL(Data.src, window.location.href);
+							Img.setAttribute("src", new URL(Src.pathname + Src.search, window.location.href).href);
+						}
 
 						Img.setAttribute("width", Data.width);
 						Img.setAttribute("height", Data.height);
